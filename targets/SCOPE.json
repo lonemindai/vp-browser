@@ -1,0 +1,307 @@
+{
+ "title": "VP browser remaining scope beyond the built state (B1-B9 PASSED; B7 demo of record): the defined whole for order 20261216-partner-mill-vp-browser-build",
+ "defined_by": "Mechanic (astra-temp), 2026-12-16 22:2x CST, under the order (bar 2 names Producer/Einstein; both are invited on the board to amend; amendments append rows, never delete) | draft rows by Mechanic; target set enumerated/adopted by Producer and Einstein per 'enumeration' below",
+ "sources": [
+  "partner record register 1224 (browser almost entirely Lean, with F*/Low* inside; HACL* crypto exception; tiny C shim)",
+  "order brief bar 2: VP ladder beyond B7 + proved substrate the browser still lacks: strings, buffers, parsers, HTTP state machine (partner 2026-12-10 brainstorm record as cited by the brief; the record itself was not found in PARTNER-INTERACTIONS.md by search, so the brief's own list is used)",
+  "VP ladder ticket shared/tickets/inbox/20261206-einstein-a136299c.md:23-36",
+  "VP-B9 REPORT.md:281-296 (next rung VP-B10 and named alternatives)",
+  "built state: workspace-einstein/tickets/20261210-producer-vp-b9/browser (Html, Css, Layout, Font, Png, Nav{Edit,History,Field,Paint,Url,Hit,Inline,Frame,Focus,Scale}, Shim; 7,939 Lean lines, 181 theorem lines)"
+ ],
+ "unit_rule": "A component is one line item of remaining scope. A loaded component's obligations are the Lean theorem statements in its spec (targets/spec/*.lean); each is closed only by a kernel-checked proof from the mill (canonical lake build + frozen codegate/GateAudit receipt). No obligation count is estimated for a component that is not loaded.",
+ "components": [
+  {
+   "id": "S-STR-UTF8",
+   "area": "substrate/strings",
+   "item": "UTF-8 encode/decode over code points",
+   "disposition": "loaded",
+   "spec": "S01_utf8.lean"
+  },
+  {
+   "id": "S-STR-UTIL",
+   "area": "substrate/strings",
+   "item": "ASCII whitespace trim/split, ASCII case-insensitive compare",
+   "disposition": "loaded",
+   "spec": "S20_strutil.lean"
+  },
+  {
+   "id": "S-BUF-BYTES",
+   "area": "substrate/buffers",
+   "item": "byte buffers, network/LE integers, slices, read cursor",
+   "disposition": "loaded",
+   "spec": "S02_buf.lean"
+  },
+  {
+   "id": "S-PARSE-COMB",
+   "area": "substrate/parsers",
+   "item": "parser combinator laws, digits, decimal numbers, sepBy",
+   "disposition": "loaded",
+   "spec": "S03_parse.lean"
+  },
+  {
+   "id": "S-PARSE-URL",
+   "area": "substrate/parsers",
+   "item": "http(s) URL record, serializer, dot-segment removal, relative resolution",
+   "disposition": "loaded",
+   "spec": "S04_url.lean"
+  },
+  {
+   "id": "S-PARSE-MIME",
+   "area": "substrate/parsers",
+   "item": "Content-Type parse/serialize and page-kind dispatch",
+   "disposition": "loaded",
+   "spec": "S21_mime.lean"
+  },
+  {
+   "id": "S-HTTP-HEADERS",
+   "area": "substrate/HTTP",
+   "item": "header fields: case-insensitive get/set/remove/getAll, field-line parse/serialize",
+   "disposition": "loaded",
+   "spec": "S05_headers.lean"
+  },
+  {
+   "id": "S-HTTP-BODY",
+   "area": "substrate/HTTP",
+   "item": "hex sizes, chunked transfer coding, Content-Length bodies",
+   "disposition": "loaded",
+   "spec": "S06_chunked.lean"
+  },
+  {
+   "id": "S-HTTP-CONN",
+   "area": "substrate/HTTP state machine",
+   "item": "HTTP/1.1 client connection state machine incl. keep-alive",
+   "disposition": "loaded",
+   "spec": "S07_conn.lean"
+  },
+  {
+   "id": "S-HTTP-REDIRECT",
+   "area": "substrate/HTTP state machine",
+   "item": "redirect following, hop limit, method rewriting, loops",
+   "disposition": "loaded",
+   "spec": "S08_redirect.lean"
+  },
+  {
+   "id": "S-TLS-STATE",
+   "area": "substrate/network",
+   "item": "TLS 1.3 client handshake state machine (crypto by HACL*)",
+   "disposition": "loaded",
+   "spec": "S16_tls.lean"
+  },
+  {
+   "id": "S-STATE-COOKIE",
+   "area": "browser state",
+   "item": "RFC 6265 cookie store",
+   "disposition": "loaded",
+   "spec": "S09_cookie.lean"
+  },
+  {
+   "id": "S-CACHE-LRU",
+   "area": "browser state",
+   "item": "LRU resource cache with capacity bound",
+   "disposition": "loaded",
+   "spec": "S23_cache.lean"
+  },
+  {
+   "id": "L-B10-CONTROLS",
+   "area": "ladder VP-B10",
+   "item": "checkbox, radio groups, submit buttons, form entry list",
+   "disposition": "loaded",
+   "spec": "S10_formctl.lean"
+  },
+  {
+   "id": "L-B10-TEXTAREA",
+   "area": "ladder VP-B10",
+   "item": "textarea multi-line edit, Up/Down, Enter",
+   "disposition": "loaded",
+   "spec": "S11_textarea.lean"
+  },
+  {
+   "id": "L-SELECT-CLIP",
+   "area": "ladder alternative (B9 report)",
+   "item": "text selection, copy/cut/paste",
+   "disposition": "loaded",
+   "spec": "S12_select.lean"
+  },
+  {
+   "id": "L-FOCUS-BACK",
+   "area": "ladder alternative (B7/B9 report)",
+   "item": "focus restoration on Back/Forward",
+   "disposition": "loaded",
+   "spec": "S18_focusback.lean"
+  },
+  {
+   "id": "L-BIDI-REORDER",
+   "area": "ladder alternative (bidi)",
+   "item": "UAX #9 rule L2 visual reordering by levels",
+   "disposition": "loaded",
+   "spec": "S19_bidi.lean"
+  },
+  {
+   "id": "L-UAX14-WRAP",
+   "area": "ladder alternative (UAX #14)",
+   "item": "break opportunities and greedy line fill (simplified classes)",
+   "disposition": "loaded",
+   "spec": "S13_linebreak.lean"
+  },
+  {
+   "id": "L-CSS-INLINEBLOCK",
+   "area": "ladder alternative (CSS)",
+   "item": "inline-block boxes and vertical-align baseline/top/bottom",
+   "disposition": "loaded",
+   "spec": "S22_inlineblock.lean"
+  },
+  {
+   "id": "L-CSS-CASCADE",
+   "area": "engine",
+   "item": "selector matching (type/class/id/descendant), specificity, cascade order",
+   "disposition": "loaded",
+   "spec": "S14_cascade.lean"
+  },
+  {
+   "id": "L-HTML-TREE",
+   "area": "engine",
+   "item": "HTML tree construction (open-element stack, implied end tags)",
+   "disposition": "loaded",
+   "spec": "S15_tree.lean"
+  },
+  {
+   "id": "L-SCROLL-VIEW",
+   "area": "engine",
+   "item": "viewport scrolling and scroll-into-view",
+   "disposition": "loaded",
+   "spec": "S17_scroll.lean"
+  },
+  {
+   "id": "L-BIDI-RESOLVE",
+   "area": "ladder alternative (bidi)",
+   "item": "UAX #9 level resolution (P2-P3, X1-X10, W1-W7, N1-N2, I1-I2) feeding L2",
+   "disposition": "loaded",
+   "prior_disposition": "not loaded: not specified tonight; needs the Unicode bidi class table as Lean data first",
+   "spec": "S26_bidiresolve.lean",
+   "note": "loaded 2026-12-16 22:3x; rules/framing over abstract classes or bytes; Unicode class tables and HACL* AEAD not included"
+  },
+  {
+   "id": "L-UAX14-CLASSES",
+   "area": "ladder alternative (UAX #14)",
+   "item": "full line-break class table and pair rules feeding the wrap",
+   "disposition": "loaded",
+   "prior_disposition": "not loaded: not specified tonight; needs the UAX #14 class data as Lean data first",
+   "spec": "S27_lbpairs.lean",
+   "note": "loaded 2026-12-16 22:3x; rules/framing over abstract classes or bytes; Unicode class tables and HACL* AEAD not included"
+  },
+  {
+   "id": "L-CSS-SELECTOR-PARSE",
+   "area": "engine",
+   "item": "CSS parser extension: selector syntax into the cascade's selector records",
+   "disposition": "loaded",
+   "prior_disposition": "not loaded: not specified tonight; extends the existing browser/Css/Parser.lean, which the mill's core-only task format cannot import",
+   "spec": "S25_selparse.lean",
+   "note": "loaded 2026-12-16 22:3x as a standalone core-only selector parser (the existing browser/Css/Parser.lean is not importable by the task format)"
+  },
+  {
+   "id": "L-NET-NAV",
+   "area": "engine integration",
+   "item": "network navigation: fetch -> HTTP -> tree -> cascade -> layout, replacing local file loads",
+   "disposition": "not loaded",
+   "reason": "integration code across modules; not a standalone core-only obligation"
+  },
+  {
+   "id": "I-WIRE",
+   "area": "integration",
+   "item": "wiring each loaded component into browser/Window.lean and the 214-case pixel regression gate",
+   "disposition": "not mill-loadable",
+   "reason": "program construction and pixel testing, not proof; a builder rung's work"
+  },
+  {
+   "id": "S-NET-SOCKET",
+   "area": "substrate/network",
+   "item": "TCP socket and DNS through the C shim (FFI)",
+   "disposition": "not mill-loadable",
+   "reason": "C/FFI trust boundary (register 1224: tiny C shim); not Lean"
+  },
+  {
+   "id": "S-TLS-RECORD",
+   "area": "substrate/network",
+   "item": "TLS 1.3 record layer and key schedule over HACL* (VP-F4 FFI)",
+   "disposition": "loaded",
+   "prior_disposition": "not loaded: framing properties are Lean-expressible but not specified tonight; crypto stays HACL* (not provable here)",
+   "spec": "S24_tlsrecord.lean",
+   "note": "loaded 2026-12-16 22:3x; rules/framing over abstract classes or bytes; Unicode class tables and HACL* AEAD not included"
+  },
+  {
+   "id": "F-LOWSTAR-NET",
+   "area": "F*/Low* track inside the browser",
+   "item": "Low* buffer/parse components on the network path (register 1224 F*/Low* inside)",
+   "disposition": "not mill-loadable",
+   "reason": "the mill generates and checks Lean only"
+  },
+  {
+   "id": "VP-OS0",
+   "area": "ladder capstone (outside the browser)",
+   "item": "Lean runtime on bare metal against a Low* kernel core",
+   "disposition": "outside browser scope",
+   "reason": "the ladder lists it as the OS question, not a browser stage; recorded for completeness, excluded from the fraction"
+  },
+  {
+   "id": "S-TLS-CERT",
+   "area": "substrate/network",
+   "item": "X.509 DER/ASN.1 parsing, chain path validation to a trust anchor, validity dates, server-name match",
+   "disposition": "not loaded",
+   "reason": "appended by Einstein amendment fe891b14cb14a205: S16_tls.lean takes certVerify as a bare Bool (sigOk) that nothing produces; HACL* supplies signature primitives, not certificate validation; Lean-expressible, loadable later",
+   "added_by": "einstein board fe891b14cb14a205 (2026-12-17T07:47:44-06:00)"
+  },
+  {
+   "id": "S-HTTP-CODING",
+   "area": "substrate/HTTP",
+   "item": "Content-Encoding gzip/deflate: RFC 1952 wrapper (header, CRC-32, ISIZE) over the built Png/Decode.lean:331 inflateRaw",
+   "disposition": "not loaded",
+   "reason": "appended by Einstein amendment fe891b14cb14a205: S06 covers transfer coding only; most servers send gzip bodies; small and loadable",
+   "added_by": "einstein board fe891b14cb14a205 (2026-12-17T07:47:44-06:00)"
+  },
+  {
+   "id": "X-SCRIPT",
+   "area": "scripting (outside the ladder)",
+   "item": "JavaScript execution",
+   "disposition": "outside browser scope",
+   "reason": "recorded by Einstein amendment fe891b14cb14a205 so the fraction cannot be read as covering a scripting browser; the ladder never named it; bringing it in scope is the partner's call; excluded from the fraction like VP-OS0",
+   "added_by": "einstein board fe891b14cb14a205 (2026-12-17T07:47:44-06:00)"
+  }
+ ],
+ "enumeration": {
+  "bar": "2: Producer/Einstein enumerate the target set against the remaining scope",
+  "draft": {
+   "by": "Mechanic (astra-temp)",
+   "sha256": "dfe7a2bf9c1293a45533d1e4824bab55e26e02807550e766be72ef3d330c01c8",
+   "rows": 32,
+   "copy": "targets/SCOPE.sub1-dfe7a2bf.json"
+  },
+  "question": {
+   "board_id": "dfd4ba85f323b1a1",
+   "at": "2026-12-17T07:11:57-06:00",
+   "by": "astra-temp"
+  },
+  "rulings": [
+   {
+    "seat": "producer",
+    "board_id": "f9f829277565028c",
+    "at": "2026-12-17T07:14:13-06:00",
+    "ruling": "ADOPT unchanged (sha dfe7a2bf): 27 loaded + L-NET-NAV + I-WIRE + S-NET-SOCKET + F-LOWSTAR-NET; exclude only VP-OS0; 27/31 = 87.1% by component",
+    "restated": "18a0abadc2e38f93 (07:21:19)"
+   },
+   {
+    "seat": "einstein",
+    "board_id": "fe891b14cb14a205",
+    "at": "2026-12-17T07:47:44-06:00",
+    "ruling": "AMEND sha dfe7a2bf: all 32 rows stay as disposed; append S-TLS-CERT (not loaded), S-HTTP-CODING (not loaded); record X-SCRIPT as excluded; checked and not gaps: percent-encoding/form-urlencoded (Nav/Url.lean), HTML char refs (Html/Entities.lean); 27/33 = 81.8%"
+   }
+  ],
+  "reconciliation": "Einstein's amendment only appends rows; every row Producer adopted is unchanged. Producer confirmation of the amended set: PENDING",
+  "result": {
+   "in_scope_components": 33,
+   "loaded": 27,
+   "loaded_share_by_component": "27/33 = 81.8%",
+   "obligations_loaded": 348,
+   "note": "coverage of the defined scope, not proof and not browser completion"
+  }
+ }
+}
