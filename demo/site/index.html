@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>VP browser demo home</title><style>
+body { background: #f4f1e8; color: #202020 }
+.box { background: #dde8f6; padding: 8px; margin-bottom: 8px }
+.note { background: #fff3c4; padding: 6px }
+</style></head><body>
+<h1>VP browser demo: home</h1>
+<p class="note">This browser is written in Lean 4: HTML parsing, CSS, layout, text, PNG decoding, links, history and focus. The only C is one small shim that opens the window and passes on mouse and keys. Built unchanged from VP-B7, the latest rung Judge has passed.</p>
+<div class="box"><b>Links and history.</b> The VP-B5 test site: <a href="nav/index.html" style="color: #0000c8">open the site index</a>. Click links, then use Backspace for Back and Shift+Backspace for Forward.</div>
+<div class="box"><b>Keyboard focus.</b> Press Tab here: a magenta ring moves through the links in document order. Enter follows the focused link. More focus pages: <a href="focus/f04_wrap.html" style="color: #0000c8">a link that wraps across lines</a> and <a href="focus/f06_tall.html" style="color: #0000c8">a tall page where Tab scrolls to the link</a>.</div>
+<div class="box"><b>Text and CSS layout.</b> <a href="basics/text.html" style="color: #0000c8">text</a>, <a href="basics/colors.html" style="color: #0000c8">colours</a>, <a href="basics/hello.html" style="color: #0000c8">a sample page</a>, <a href="basics/tall.html" style="color: #0000c8">a tall page to scroll</a>. Inline boxes: <a href="inline/i03_pad_border_wrap.html" style="color: #0000c8">padding and borders that wrap</a>, <a href="inline/i04_nested.html" style="color: #0000c8">nested spans</a>, <a href="inline/i07_big_in_box.html" style="color: #0000c8">a big image in a box</a>.</div>
+<div class="box"><b>Images.</b> PNGs decoded by the VP-L3 Lean decoder: <a href="images/suite01.html" style="color: #0000c8">PngSuite page 1</a>, <a href="images/suite05.html" style="color: #0000c8">page 5</a>, <a href="images/suite09.html" style="color: #0000c8">page 9</a>, <a href="images/big_alpha.html" style="color: #0000c8">a large image with transparency</a>. One here: <img src="nav/img/minduka.png"></div>
+<p>Esc quits the browser; the demo starts it again on this page.</p>
+</body></html>

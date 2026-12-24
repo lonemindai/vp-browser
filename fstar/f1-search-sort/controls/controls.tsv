@@ -1,0 +1,11 @@
+name	source	kind	edit_line	expect_error_line	expect_text	what
+NC_BS_A	BinarySearch.fst	false-spec	22	37	found_or_absent s k	found branch also claims the FIRST occurrence (i = 0 or s[i-1] < k)
+NC_BS_B	BinarySearch.fst	false-spec	43	44	{sorted s}	the sorted-input precondition is dropped from bsearch (contract claimed for unsorted input)
+NC_BS_T	BinarySearch.fst	termination	38	38	Could not prove termination of this recursive call	right-half call keeps mid instead of mid + 1, so hi - lo need not decrease
+NC_MS_A	MergeSort.fst	false-spec	128	130	count x r <= 1	sort also claims no value occurs twice in the output (strictly increasing)
+NC_MS_C	MergeSort.fst	false-spec	128	130	Failed to prove: NC_MS_C.length (NC_MS_C.msort l) == NC_MS_C.length l + 1	sort also claims the output is one element longer than the input
+NC_MS_B	MergeSort.fst	bug	44	55	count x (merge l1 l2) == count x l1 + count x l2	merge drops the right element on a tie (true count spec kept)
+NC_MS_T	MergeSort.fst	termination	107	107	Could not prove termination of this recursive call	msort recurses on the whole list l instead of the half a
+NC_TEST	Tests.fst	test	46	46	BinarySearch.bsearch NC_TEST.threes 3 == FStar.Pervasives.Native.Some 0	a test expects index 0 for 3 3 3 (bsearch returns 1)
+NC_TEST3	Tests.fst	test	68	68	Assertion failed	asserts the NC_BS_B contract on bsearch's own body for the unsorted input 5 1 (it is false)
+NC_TEST2	Tests.fst	test	36	36	Assertion failed	a test expects sort [3; 1; 2; 1] to be [1; 2; 3] (drops a duplicate)

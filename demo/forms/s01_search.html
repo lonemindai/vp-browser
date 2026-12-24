@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>s01 search</title>
+<style>body { margin: 20px; font-family: monospace } a { color: #0000e1 } p { margin: 12px 0 }</style></head>
+<body>
+<form action="result.html">
+<p>Name: <input name="name" size="24"></p>
+<p>City: <input name="city" value="Paris" size="10"></p>
+<p>Unnamed: <input value="skip" size="6"></p>
+</form>
+<form action="result.html" method="POST"><p>Post form: <input name="p" value="x" size="4"></p></form>
+<p>Outside any form: <input name="o" value="out" size="6"></p>
+<form><p>Self (no action): <input name="q" value="a b" size="8"></p></form>
+<form action="http://example.com/x"><p>Remote action: <input name="r" value="1" size="4"></p></form>
+<p><a href="result.html">a plain link</a></p>
+</body></html>

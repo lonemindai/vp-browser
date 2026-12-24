@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>VP browser demo (VP-B7)</title>
+<style>
+ body { background:#1e1e1e; color:#ddd; font:14px system-ui, sans-serif; margin:16px; }
+ #wrap { display:flex; gap:16px; align-items:flex-start; }
+ #screen { width:800px; height:600px; border:2px solid #555; outline:none; cursor:default; display:block; }
+ #screen:focus { border-color:#4a9eff; }
+ #side { width:440px; }
+ #log { background:#111; color:#9fd; font:12px monospace; height:330px; overflow:auto; white-space:pre; padding:6px; border:1px solid #333; }
+ h1 { font-size:18px; margin:0 0 8px 0; } td { padding:1px 8px 1px 0; vertical-align:top; } .k { color:#fc6; white-space:nowrap; }
+ #hint { color:#fc6; margin:6px 0; }
+</style></head><body>
+<h1>VP browser demo: the VP-B7 browser, written in Lean, in its own window</h1>
+<div id="wrap">
+ <div>
+  <img id="screen" tabindex="0" src="/frame.png" width="800" height="600" draggable="false" alt="browser window">
+  <div id="hint">Click inside the window first, so keys reach the browser.</div>
+ </div>
+ <div id="side">
+  <table>
+   <tr><td class="k">click a link</td><td>follow it</td></tr>
+   <tr><td class="k">wheel, Up/Down arrows, PgUp/PgDn, Home/End</td><td>scroll</td></tr>
+   <tr><td class="k">Tab / Shift+Tab</td><td>move the focus ring (magenta) through the links</td></tr>
+   <tr><td class="k">Enter</td><td>follow the focused link</td></tr>
+   <tr><td class="k">Backspace / mouse back button</td><td>Back</td></tr>
+   <tr><td class="k">Shift+Backspace / mouse forward button</td><td>Forward</td></tr>
+   <tr><td class="k">Esc</td><td>quit the browser (the demo restarts it on the home page)</td></tr>
+  </table>
+  <p>What the browser's Lean event loop printed (newest last):</p>
+  <div id="log"></div>
+ </div>
+</div>
+<script>
+const scr = document.getElementById('screen'), logEl = document.getElementById('log');
+let frame = -1, queue = [], sending = false;
+function send(ev) { queue.push(ev); pump(); }
+async function pump() {
+  if (sending || !queue.length) return;
+  sending = true; const batch = queue; queue = [];
+  try { await fetch('/input', {method:'POST', body: JSON.stringify(batch)}); } catch (e) {}
+  sending = false; pump();
+}
+function pos(e) { const r = scr.getBoundingClientRect();
+  return {x: Math.round((e.clientX - r.left - 2) * 800 / (r.width - 4)), y: Math.round((e.clientY - r.top - 2) * 600 / (r.height - 4))}; }
+let lastMove = 0;
+scr.addEventListener('mousemove', e => { const t = Date.now(); if (t - lastMove < 60) return; lastMove = t; send({t:'move', ...pos(e)}); });
+scr.addEventListener('mousedown', e => { e.preventDefault(); scr.focus(); send({t:'down', b:e.button, ...pos(e)}); });
+scr.addEventListener('mouseup', e => { e.preventDefault(); send({t:'up', b:e.button, ...pos(e)}); });
+scr.addEventListener('auxclick', e => e.preventDefault());
+scr.addEventListener('contextmenu', e => e.preventDefault());
+window.addEventListener('mouseup', e => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
+scr.addEventListener('wheel', e => { e.preventDefault(); if (e.deltaY) send({t:'wheel', dy:e.deltaY, ...pos(e)}); }, {passive:false});
+scr.addEventListener('keydown', e => { e.preventDefault(); send({t:'kdown', k:e.key}); });
+scr.addEventListener('keyup', e => { e.preventDefault(); send({t:'kup', k:e.key}); });
+async function poll() {
+  try {
+    const s = await (await fetch('/state', {cache:'no-store'})).json();
+    if (s.frame !== frame) { frame = s.frame; scr.src = '/frame.png?f=' + frame; }
+    const atBottom = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 4;
+    logEl.textContent = s.log.join('\n');
+    if (atBottom) logEl.scrollTop = logEl.scrollHeight;
+  } catch (e) { logEl.textContent = 'viewer not reachable: is the launcher still running?'; }
+  setTimeout(poll, 120);
+}
+poll(); scr.focus();
+</script>
+</body></html>

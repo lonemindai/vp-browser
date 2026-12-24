@@ -1,0 +1,9 @@
+name	source	kind	edit_line	expect_line	blamed_as	expect_text	what
+NC_TLV_HDR	TLV.fst	unsafe-read	124	125	error	Assertion failed	the 'fewer than 3 bytes left' check is deleted, so the 2 length bytes are read past the end
+NC_TLV_LEN	TLV.fst	unsafe-read	131	137	error	Assertion failed	the length check forgets the 3 header bytes, so the value read can run 1-3 bytes past the end
+NC_TLV_XOR	TLV.fst	unsafe-read	74	74	error	Assertion failed	the value loop reads b[start + i + 1] (off by one)
+NC_RB_WRAP	RingBuf.fst	unsafe-write	63	64	error	Assertion failed	push writes at hd + cnt without wrapping round to the start
+NC_RB_STACK	RingBuf.fst	unsafe-write	152	158	error	Assertion failed	the stack ring accepts capacity 65 over its 64-byte stack array
+NC_RB_UAF	RingBuf.fst	lifetime	191	192	error	Assertion failed	test_stack reads its stack ring after pop_frame (use after the frame is gone)
+NC_RB_DFREE	RingBuf.fst	lifetime	171	172	error	Assertion failed	run_heap frees the heap ring twice
+NC_RB_SPEC	RingBuf.fst	false-spec	72	72	seealso	Could not prove post-condition	pop claims to return the NEWEST byte (LIFO) instead of the oldest
