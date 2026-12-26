@@ -1,10 +1,25 @@
-# VP-Browser: a small web browser in Lean 4 and C, with F*/Low* and HACL* components
+![VP-Browser: a web browser, 98% Lean](docs/screenshots/hero.png)
 
-Release v0.2. It holds the source of everything built for the browser so far, and two downloads you can run.
+# VP-Browser
+
+A real browser — HTML, CSS, layout, PNG images, links, forms — written in Lean 4, with machine-checked proofs about what it does.
+
+**98% Lean · 155 theorems · 7,900 lines of Lean · one 7.9 MB binary**
+
+**[Download for Windows](https://github.com/lonemindai/vp-browser/releases/download/v0.2/VP-Browser-v0.2-windows.zip) · [Download for Linux](https://github.com/lonemindai/vp-browser/releases/download/v0.2/VP-Browser-v0.2-linux-x86_64.tar.gz) · [All releases](https://github.com/lonemindai/vp-browser/releases)**
+
+![VP-Browser tour](docs/screenshots/tour.gif)
+
+Release v0.2. It holds the source of the browser in this release, and two downloads you can run. NOT-INCLUDED.md lists what was built and left out.
 
 VP-Browser is a research project in verified programming: write real programs, and have a proof checker verify stated properties of them. The browser shows simple local pages. It is not a replacement for an everyday browser.
 
 ## Download and run
+
+- **Windows:** [VP-Browser-v0.2-windows.zip](https://github.com/lonemindai/vp-browser/releases/download/v0.2/VP-Browser-v0.2-windows.zip)
+- **Linux:** [VP-Browser-v0.2-linux-x86_64.tar.gz](https://github.com/lonemindai/vp-browser/releases/download/v0.2/VP-Browser-v0.2-linux-x86_64.tar.gz)
+- All releases, with checksums: [the releases page](https://github.com/lonemindai/vp-browser/releases)
+
 
 | File on the release page | What it is | What you need first |
 |---|---|---|
@@ -34,6 +49,28 @@ What it does not do:
 - Lists, tables, buttons, drop-down menus, text areas, `<canvas>` and some other elements are not supported. They are dropped with everything in them.
 - POST forms and links to web addresses are logged, not followed.
 - In the Windows program, typed characters are limited to those on a US keyboard.
+
+## Screenshots
+
+A page built to push the browser to its limits — the LoneMind showcase, rendered by VP-Browser itself (the page ships in `demo/showcase/` and lives on lonemind.ai):
+
+![The LoneMind showcase page in VP-Browser](docs/screenshots/showcase-framed.png)
+
+The start page the browser opens with:
+
+![VP-Browser start page](docs/screenshots/start-framed.png)
+
+Its own PNG decoder rendering the PngSuite test images:
+
+![PngSuite page rendered by VP-Browser](docs/screenshots/pngsuite.png)
+
+Text fields and forms:
+
+![A form page in VP-Browser](docs/screenshots/forms.png)
+
+CSS colours and borders:
+
+![Colour blocks in VP-Browser](docs/screenshots/colors.png)
 
 ## What it is made of
 
@@ -107,5 +144,5 @@ The F*/Low* folders were checked with pinned versions of F*, Z3 and KaRaMeL. The
 
 ## Notes
 
-- Source files are published exactly as they were built, so some comments and scripts contain folder names, order numbers and machine names from the build environment.
+- Source files are published as they were built, except that four browser files were reassembled and are not shown to be identical to the built originals. Some comments and scripts contain folder names, order numbers and machine names from the build environment.
 - The files in this repository written for this project carry no licence yet. Third-party material keeps its own licence; see `LICENSES/README.txt`.

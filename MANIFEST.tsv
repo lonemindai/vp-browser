@@ -979,5 +979,15 @@ licences	LICENSES/Unicode-LICENSE.txt	.openclaw/workspace-einstein/tickets/20261
 licences	LICENSES/Unifont-LICENSE.txt	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/LICENSES/Unifont-LICENSE.txt	1e74cb82bf476843e97c2596297b04219b1a7e51f7238944a8c031cb9401fa87	24142
 licences	LICENSES/Unifont-OFL-1.1.txt	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/LICENSES/Unifont-OFL-1.1.txt	869692af094c57fb7258c57fe26820c759319603321d0ffeb278de3651763ded	4340
 licences	LICENSES/WHATWG-LICENSE.txt	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/LICENSES/WHATWG-LICENSE.txt	85dc6f5ccb57a6fe8c33d158f9fc8fc7ee5655a5d3db2cdd131c6a3d0f48a864	16315
-v0.2 text	README.md	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/README.md	857ecb24687f616a1915fffa76fb372807187df9c7e118a01f299b7ba2acdd4f	8473
+v0.2 text	README.md	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/README.md	82575e8c3432082af0e6ce529b59021381306c7b424b1077a795ed539aaed450	10234
 v0.2 text	NOT-INCLUDED.md	.openclaw/workspace-einstein/tickets/20261223-partner-vp-browser-full-release/docs/NOT-INCLUDED.md	85123ca8099d7d244791a358acb0ba736335d28028f2348295298343f0e02eb4	2094
+presentation	docs/screenshots/hero.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/hero.png	7e08a217463d77c16aef843740aab9bc6f91eec81341e53338959dce73196216	110135
+presentation	docs/screenshots/tour.gif	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/tour.gif	856de1a27fd241b54d16451e326fe2b671a68c216a5070eb5c3ae03f05c53df0	828500
+presentation	docs/screenshots/showcase-framed.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/showcase-framed.png	b4162a1eab8744e75c925774f163451acbb0bd504f7fc5997afa114032002661	18068
+presentation	docs/screenshots/start-framed.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/start-framed.png	fa08da9bbddb7c0261fabc6b929f09cd41d27334ab5ac485cb23d6a7c8ee3131	12995
+presentation	docs/screenshots/pngsuite.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/pngsuite.png	08ac096cac36aeedfcc31f118f8d1deb4c833ba4bab0950513935644963e7524	15195
+presentation	docs/screenshots/forms.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/forms.png	7fcabd5a37249d287fc61ad0a2b616e45a1b2aafd1cec5542279b22f3a75bf4b	5090
+presentation	docs/screenshots/colors.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/docs/screenshots/colors.png	da0bfde555086e2adc0c143c2924dab9bff9e59b3dce43eefbd9bc14c70b0aff	3171
+presentation	demo/showcase/showcase.html	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/demo/showcase/showcase.html	98e596e9ccb5fba132ee38b7c2b5d17ff6fe83bf2b158cdbcb6c8f55070a8871	2201
+presentation	demo/showcase/showcase-result.html	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/demo/showcase/showcase-result.html	156bc09b3cc5e5728cb9d3960f3d2a737edb1c37d948a432fc228df34feb7ba1	620
+presentation	demo/showcase/orb.png	.openclaw/shared/muse-drops/20261224-vpb-readme-v2/demo/showcase/orb.png	fef4170de56d22a2a5c21ab377e7f8eaed1f3e227314ba9fe481aedfc0682c96	7863
